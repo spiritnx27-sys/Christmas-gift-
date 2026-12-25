@@ -380,7 +380,7 @@ footer {
 
   </section>
 
-  <!-- STAGE 2: PRANK VIDEO -->
+  <!-- STAGE 2: NEW CHRISTMAS VIDEO -->
 
   <section class="stage" id="videoStage">
 
@@ -396,7 +396,7 @@ footer {
       playsinline
       preload="none">
 
-      <source src="./XMASS.mp4" type="video/mp4">
+      <source src="./christmas.mp4" type="video/mp4">
 
       Your browser does not support video playback.
 
@@ -483,7 +483,7 @@ footer {
 
     <div class="games">
 
-      <!-- GIFT 1 -->
+      <!-- GIFT 1: GOD VS ASURA -->
 
       <div class="game-card">
 
@@ -512,7 +512,7 @@ footer {
 
       </div>
 
-      <!-- GIFT 2 -->
+      <!-- GIFT 2: IMPOSTER KING -->
 
       <div class="game-card">
 
@@ -541,7 +541,7 @@ footer {
 
       </div>
 
-      <!-- GIFT 3 -->
+      <!-- GIFT 3: MOTOGP APEX -->
 
       <div class="game-card">
 
@@ -595,7 +595,7 @@ footer {
 
   </section>
 
-  <!-- BRANDING -->
+  <!-- SPIRIT & CO. BRANDING -->
 
   <footer>
 
@@ -685,7 +685,7 @@ function showReward() {
 
 }
 
-/* AUTOMATICALLY SHOW GIFTS AFTER VIDEO */
+/* SHOW SECRET GIFTS AFTER VIDEO ENDS */
 
 video.addEventListener("ended", function() {
 
@@ -693,7 +693,7 @@ video.addEventListener("ended", function() {
 
 });
 
-/* CLAIM THE THREE GAMES */
+/* CLAIM ALL THREE GAMES */
 
 function claimGames() {
 
@@ -713,7 +713,7 @@ function goHome() {
 
 }
 
-/* SAFE TEMPORARY CELEBRATION */
+/* CHRISTMAS CELEBRATION EFFECT */
 
 function celebration() {
 
@@ -807,6 +807,8 @@ async function shareGift() {
   }
 
 }
+
+/* VIDEO ERROR HANDLING */
 
 video.addEventListener("error", function() {
 
