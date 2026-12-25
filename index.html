@@ -2,156 +2,760 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Surprise 🎄</title>
+<meta name="theme-color" content="#230c17">
+
+<title>Santa's Secret Gift | Spirit & Co.</title>
 
 <style>
+
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg, #073b24, #8b1525);
-  color: white;
   font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 20px;
+  background:
+    radial-gradient(circle at top, #781b30, transparent 55%),
+    linear-gradient(145deg, #17060e, #041b16);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 15px;
+  gap: 25px;
+  overflow-x: hidden;
 }
 
-.card {
+.card,
+.games-section {
+  position: relative;
   width: 100%;
-  max-width: 500px;
-  padding: 25px;
-  background: rgba(255,255,255,0.1);
-  border: 2px solid gold;
-  border-radius: 25px;
-  box-shadow: 0 10px 40px #0005;
+  max-width: 550px;
+  padding: 30px 22px;
+  border: 1px solid #d4af37;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 40px #d4af3720;
+  text-align: center;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid #d4af37;
+  color: #ffe6a1;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
 h1 {
-  color: gold;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 8vw, 43px);
+  color: #ffe3a1;
+  margin-bottom: 12px;
+  text-shadow: 0 0 25px #ffd70040;
+}
+
+.subtitle {
+  color: #e8cdd3;
+  line-height: 1.8;
 }
 
 .gift {
-  font-size: 90px;
-  margin: 20px;
+  font-size: 115px;
+  margin: 25px 0;
+  filter: drop-shadow(0 0 25px #ffd70060);
+  animation: float 2s ease-in-out 3;
+}
+
+@keyframes float {
+  0%,100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
 }
 
 button {
-  background: #e63946;
-  color: white;
+  width: 100%;
   border: none;
-  border-radius: 30px;
-  padding: 16px 30px;
-  font-size: 18px;
+  border-radius: 16px;
+  padding: 18px 15px;
+  font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
+  margin: 8px 0;
+  transition: transform 0.2s;
 }
 
 button:hover {
-  background: #b91c1c;
+  transform: translateY(-3px);
+}
+
+.primary {
+  background: linear-gradient(135deg,#fff0b3,#d4af37);
+  color: #392207;
+  box-shadow: 0 5px 25px #d4af3740;
+}
+
+.secondary {
+  background: rgba(255,255,255,0.08);
+  color: white;
+  border: 1px solid #ffffff30;
+}
+
+.divider {
+  margin: 25px auto;
+  color: #d4af37;
+  letter-spacing: 8px;
+}
+
+.small {
+  font-size: 12px;
+  color: #c9b6bd;
+  line-height: 1.6;
 }
 
 #surprise {
   display: none;
-  margin-top: 20px;
 }
 
 video {
   width: 100%;
   max-height: 450px;
-  border-radius: 15px;
   background: black;
+  border: 1px solid gold;
+  border-radius: 20px;
+}
+
+.prank {
+  color: #ffce73;
+  font-size: 26px;
 }
 
 .wish {
-  color: gold;
-  font-size: 28px;
-  font-weight: bold;
+  font-family: Georgia, serif;
+  font-size: 35px;
+  color: #ffe3a1;
 }
 
-footer {
-  margin-top: 25px;
-  opacity: 0.7;
-  font-size: 13px;
+.message {
+  background: #ffffff08;
+  border: 1px solid #ffffff15;
+  border-radius: 18px;
+  padding: 20px;
+  line-height: 1.8;
+  margin: 20px 0;
 }
+
+.certificate {
+  background: #fff3cc;
+  color: #422c13;
+  border: 4px double #b38a30;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.certificate h2 {
+  color: #9b1717;
+}
+
+.snow {
+  position: fixed;
+  top: -30px;
+  color: white;
+  pointer-events: none;
+  z-index: 10;
+  animation: snowfall 6s linear forwards;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* GAMING SECTION */
+
+.games-section h2 {
+  color: #ffe3a1;
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.game-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  margin: 15px 0;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  text-align: left;
+  transition: transform 0.2s;
+}
+
+.game-card:hover {
+  transform: translateY(-3px);
+  border-color: #d4af37;
+}
+
+.game-icon {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: #251a2c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  overflow: hidden;
+  border: 1px solid #d4af3740;
+}
+
+.game-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.game-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.game-info h3 {
+  color: #ffe3a1;
+  margin: 0 0 8px;
+}
+
+.game-info p {
+  font-size: 12px;
+  color: #cccccc;
+}
+
+.play-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(135deg,#ffe3a1,#d4af37);
+  color: #201405;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+.play-btn:hover {
+  background: #fff0b3;
+}
+
+.brand {
+  border-top: 1px solid #d4af3740;
+  margin-top: 25px;
+  padding-top: 20px;
+}
+
+.brand-name {
+  font-family: Georgia, serif;
+  color: #ffe3a1;
+  font-size: 30px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  text-shadow: 0 0 20px #ffd70040;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gift {
+    animation: none;
+  }
+
+  .snow {
+    display: none;
+  }
+
+  button,
+  .game-card {
+    transition: none;
+  }
+}
+
 </style>
+
 </head>
 
 <body>
 
-<div class="card">
+<!-- CHRISTMAS GIFT SECTION -->
 
-  <h1>🎄 Christmas Special 🎄</h1>
+<main class="card">
 
-  <p>Santa has a special surprise for you!</p>
+  <div class="tag">
+    ✦ CHRISTMAS EXCLUSIVE ✦
+  </div>
 
-  <div class="gift" id="gift">🎁</div>
+  <div id="intro">
 
-  <button id="openBtn" onclick="openGift()">
-    🎁 Open your gift
-  </button>
+    <h1>Santa's Secret Gift</h1>
+
+    <p class="subtitle">
+      A little mystery.<br>
+      A little magic.<br>
+      And a very suspicious surprise. 😏
+    </p>
+
+    <div class="gift">🎁</div>
+
+    <div class="divider">✦ ✧ ✦</div>
+
+    <h2>You've been specially selected!</h2>
+
+    <p class="subtitle">
+      Out of 8 billion people,
+      Santa chose YOU.<br>
+      Probably by mistake. 😂
+    </p>
+
+    <button class="primary" onclick="openGift()">
+      🎧 Click to listen to the sound of pleasure 😏
+    </button>
+
+    <p class="small">
+      🎧 Sound on for the full experience.
+    </p>
+
+    <p class="small">
+      Santa takes no responsibility for your laughter.
+    </p>
+
+  </div>
+
+  <!-- SURPRISE SECTION -->
 
   <div id="surprise">
 
-    <h2>Surprise! 😂</h2>
+    <h1>HO HO HO! 😂</h1>
 
-    <video id="giftVideo"
-           controls
-           playsinline
-           preload="none">
-      <source src="christmas.mp4" type="video/mp4">
-      Your browser does not support video.
+    <p class="prank">
+      What were you expecting? 😏
+    </p>
+
+    <video
+      id="giftVideo"
+      controls
+      playsinline
+      preload="none">
+
+      <source src="./XMASS.mp4" type="video/mp4">
+
+      Your browser does not support video playback.
+
     </video>
 
-    <p class="wish">🎅 Merry Christmas! 🎄</p>
+    <p id="status" class="small" role="status"></p>
 
-    <p>
-      Santa couldn't afford an iPhone,
-      so he sent you this video instead! 😂
+    <div class="message">
+
+      <h2>🏆 Congratulations!</h2>
+
+      <p>
+        You have officially been pranked
+        by Santa Claus.
+      </p>
+
+      <p>
+        Curiosity level: 100%<br>
+        Christmas gift: ₹0<br>
+        Entertainment: Priceless
+      </p>
+
+      <p>
+        Santa checked his bank balance
+        and decided to send you this video instead.
+        😂
+      </p>
+
+    </div>
+
+    <div class="certificate">
+
+      <h2>📜 OFFICIAL CERTIFICATE</h2>
+
+      <p>This is to certify that you are</p>
+
+      <h2>🏆 THE CHRISTMAS LEGEND 🏆</h2>
+
+      <p>
+        Successfully survived Santa's financial crisis.
+      </p>
+
+      <p>Signed: Santa Claus 🎅</p>
+
+      <p style="font-size:12px;">
+        Approved by the Ministry of Christmas Comedy.
+      </p>
+
+    </div>
+
+    <div class="divider">✦ ✧ ✦</div>
+
+    <div class="wish">
+      Merry Christmas!
+    </div>
+
+    <p class="subtitle">
+      May your marks go up,<br>
+      your expenses go down,<br>
+      your Wi-Fi never disconnect,<br>
+      and your happiness never end!
     </p>
 
-    <p>
-      Wishing you happiness, love,
-      good health and unlimited smiles!
+    <p class="subtitle">
+      Wishing you and your family
+      a beautiful Christmas filled with
+      happiness, love and good health.
     </p>
 
-    <button onclick="replayGift()">
-      🔄 Watch Again
+    <p style="font-size:30px;">
+      🎅 ❤️ 🎄
+    </p>
+
+    <button class="primary" onclick="replayGift()">
+      😂 Watch Again
+    </button>
+
+    <button class="secondary" onclick="shareGift()">
+      🎁 Prank Your Friends
+    </button>
+
+    <button class="secondary" onclick="closeGift()">
+      ✕ Close Surprise
     </button>
 
   </div>
 
-  <footer>Made for smiles, not scares. ❤️</footer>
+  <div class="divider">✦ ✧ ✦</div>
 
-</div>
+  <p class="small">
+    Designed at the North Pole ❄️<br>
+    Powered by Santa's last two brain cells.
+  </p>
+
+</main>
+
+<!-- SPIRIT & CO. GAMING SECTION -->
+
+<section class="games-section">
+
+  <div class="tag">
+    ✦ THE FUN DOESN'T END HERE ✦
+  </div>
+
+  <h2>Spirit &amp; Co. Gaming</h2>
+
+  <p class="subtitle">
+    Three games. Unlimited entertainment.
+  </p>
+
+  <!-- GOD VS ASURA -->
+
+  <div class="game-card">
+
+    <div class="game-icon">
+
+      <img
+        src="https://godvsasura.netlify.app/favicon.ico"
+        alt="God vs Asura icon"
+        loading="lazy"
+        onerror="this.parentElement.textContent='⚔️'">
+
+    </div>
+
+    <div class="game-info">
+
+      <h3>God vs Asura</h3>
+
+      <p>Enter the ultimate battle.</p>
+
+      <a class="play-btn"
+         href="https://godvsasura.netlify.app"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        ▶ Click to Play
+
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- IMPOSTER KING -->
+
+  <div class="game-card">
+
+    <div class="game-icon">
+
+      <img
+        src="https://imposterking.netlify.app/favicon.ico"
+        alt="Imposter King icon"
+        loading="lazy"
+        onerror="this.parentElement.textContent='👑'">
+
+    </div>
+
+    <div class="game-info">
+
+      <h3>Imposter King</h3>
+
+      <p>Trust nobody. Become the king.</p>
+
+      <a class="play-btn"
+         href="https://imposterking.netlify.app"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        ▶ Click to Play
+
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- MOTOGP APEX -->
+
+  <div class="game-card">
+
+    <div class="game-icon">
+
+      <img
+        src="https://motogpapex.netlify.app/favicon.ico"
+        alt="MotoGP Apex icon"
+        loading="lazy"
+        onerror="this.parentElement.textContent='🏍️'">
+
+    </div>
+
+    <div class="game-info">
+
+      <h3>MotoGP Apex</h3>
+
+      <p>Unleash the speed. Rule the track.</p>
+
+      <a class="play-btn"
+         href="https://motogpapex.netlify.app"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        ▶ Click to Play
+
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- BRANDING -->
+
+  <footer class="brand">
+
+    <p class="small" style="letter-spacing:3px;">
+      CO-POWERED BY
+    </p>
+
+    <div class="brand-name">
+      SPIRIT &amp; CO.
+    </div>
+
+    <p class="small">
+      Play. Explore. Enjoy.
+    </p>
+
+    <div class="divider">✦ ✧ ✦</div>
+
+    <p class="small">
+      Made with ❤️ for Christmas 2026
+    </p>
+
+    <p class="small">
+      © 2026 Spirit &amp; Co.
+    </p>
+
+  </footer>
+
+</section>
 
 <script>
-function openGift() {
-  document.getElementById("surprise").style.display = "block";
-  document.getElementById("gift").textContent = "🎅";
-  document.getElementById("openBtn").style.display = "none";
 
-  const video = document.getElementById("giftVideo");
+const video = document.getElementById("giftVideo");
+const status = document.getElementById("status");
+
+function playVideo() {
+
+  status.textContent = "";
+
+  video.play().catch(() => {
+
+    status.textContent =
+      "Tap the video play button to continue.";
+
+  });
+
+}
+
+function openGift() {
+
+  document.getElementById("intro").style.display = "none";
+
+  document.getElementById("surprise").style.display = "block";
 
   video.volume = 0.5;
-  video.play().catch(() => {
-    // User can press the video play button.
-  });
+
+  playVideo();
+
+  snowfall();
+
 }
 
 function replayGift() {
-  const video = document.getElementById("giftVideo");
+
   video.currentTime = 0;
-  video.play().catch(() => {});
+
+  playVideo();
+
 }
+
+function closeGift() {
+
+  video.pause();
+
+  video.currentTime = 0;
+
+  document.getElementById("surprise").style.display = "none";
+
+  document.getElementById("intro").style.display = "block";
+
+}
+
+function snowfall() {
+
+  if (
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) {
+    return;
+  }
+
+  document.querySelectorAll(".snow").forEach(
+    item => item.remove()
+  );
+
+  const decorations = ["❄", "✦", "❅", "⭐"];
+
+  for (let i = 0; i < 30; i++) {
+
+    const snow = document.createElement("span");
+
+    snow.className = "snow";
+
+    snow.textContent =
+      decorations[i % decorations.length];
+
+    snow.style.left =
+      Math.random() * 100 + "vw";
+
+    snow.style.fontSize =
+      (10 + Math.random() * 15) + "px";
+
+    snow.style.animationDelay =
+      Math.random() * 2 + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 8500);
+
+  }
+
+}
+
+async function shareGift() {
+
+  try {
+
+    if (navigator.share) {
+
+      await navigator.share({
+
+        title: "Santa's Secret Gift | Spirit & Co.",
+
+        text: "Santa has a funny Christmas surprise for you! 🎁",
+
+        url: window.location.href
+
+      });
+
+    } else {
+
+      await navigator.clipboard.writeText(
+        window.location.href
+      );
+
+      alert("Christmas gift link copied! 🎁");
+
+    }
+
+  } catch (error) {
+
+    if (error.name !== "AbortError") {
+
+      prompt(
+        "Copy your Christmas gift link:",
+        window.location.href
+      );
+
+    }
+
+  }
+
+}
+
+video.addEventListener("error", () => {
+
+  status.textContent =
+    "Unable to load the video. Please refresh.";
+
+});
+
+snowfall();
+
 </script>
 
 </body>
 </html>
- 
